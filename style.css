@@ -1,0 +1,30 @@
+:root { --bg: #14110f; --lane: #1e1a17; --text: #f5efe6; --muted: #b5a998; --line: #3a332d; --bar: #8d7f6e; --cmp: #ffd166; --set: #ff6b4a; --done: #5ec9a0; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; padding: 28px clamp(16px, 4vw, 48px) 40px; color-scheme: dark; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 20px 0 24px; }
+button, select { font: inherit; min-height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--lane); color: var(--text); padding: 0 18px; cursor: pointer; }
+button { font-weight: 600; transition: transform .1s; } button:active { transform: scale(.97); }
+button:hover, select:hover { border-color: var(--muted); }
+.primary { background: var(--set); border-color: var(--set); color: #1a0d08; min-width: 152px; }
+.primary:hover { background: #ff8165; }
+:focus-visible { outline: 3px solid var(--cmp); outline-offset: 2px; }
+label { display: grid; gap: 4px; font-size: .875rem; color: var(--muted); }
+label:has(output) { grid-template-columns: auto auto 1fr; gap: 4px 6px; } label:has(output) input { grid-column: 1 / -1; }
+output { color: var(--text); font-variant-numeric: tabular-nums; }
+select { padding: 0 12px; }
+input[type=range] { accent-color: var(--set); width: 150px; height: 44px; margin: 0; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.lane { background: var(--lane); border-radius: 14px; padding: 14px 16px 16px; }
+.lane h2 { font-size: 1.0625rem; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lane h2 small { font-weight: 400; color: var(--muted); font-size: .875rem; }
+.lane p { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; }
+.lane .place { color: var(--done); font-weight: 600; }
+canvas { display: block; width: 100%; height: 130px; margin-top: 10px; }
+.key { margin-top: 20px; color: var(--muted); font-size: .875rem; max-width: 70ch; }
+.key span { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 8px; } .key span:first-child { margin-left: 0; }
+.cmp { background: var(--cmp); } .set { background: var(--set); } .done { background: var(--done); }
+@media (max-width: 560px) {
+  .controls { display: grid; grid-template-columns: 1fr 1fr; } .controls label:nth-of-type(1) { grid-column: 1 / -1; }
+  input[type=range], select { width: 100%; } .lane { padding: 12px 14px; } canvas { height: 88px; }
+}

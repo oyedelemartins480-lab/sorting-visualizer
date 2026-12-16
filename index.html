@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Same data. Seven ways to sort it.</h1>
+  <div class="controls">
+    <button id="go" class="primary">Start the race</button>
+    <button id="reset">New data</button>
+    <label>Starting order
+      <select id="input"><option value="random">Shuffled</option><option value="nearly">Nearly sorted</option><option value="reversed">Backwards</option><option value="few">Many repeats</option></select>
+    </label>
+    <label>Bars <output id="sizeOut">48</output><input id="size" type="range" min="16" max="120" step="4" value="48"></label>
+    <label>Speed<input id="speed" type="range" min="0" max="100" value="40"></label>
+  </div>
+</header>
+<main id="lanes"></main>
+<p class="key"><span class="cmp"></span>comparing <span class="set"></span>moving <span class="done"></span>finished. Every lane takes one step at a time, so the order they finish in is the number of steps they need.</p>
+<script src="sorts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
